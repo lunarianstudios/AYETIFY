@@ -19,3 +19,17 @@ Not: Her derleme farklı imza kullanabilir; eski sürümü kaldırıp yenisini k
 ## Ayet eklemek
 `app/src/main/assets/ayahs.json` dosyasına aynı formatta kayıt ekleyin.
 Meal metinleri örnektir; yayınlamadan önce kullanım hakkı olan bir mealle değiştirip kontrol ettirin.
+
+## Duvar Kağıdı Stüdyosu
+
+Alt menüdeki **Stüdyo** sekmesi:
+
+- Üstte canlı kilit ekranı önizlemesi (gerçek `WallpaperRenderer` ile çizilir; saat/tarih/alt öğeler yalnızca önizleme içindir).
+- Arapça ve Türkçe (+ sure kaynağı) blokları önizlemede parmakla **ayrı ayrı sürüklenir**; dokunarak seçilir.
+- Üst / Orta / Alt hazır konumları (Ayarlar sekmesindeki "Yazının konumu" ile aynı ayar).
+- Her blok için yazı tipi, boyut, renk (palet + renk tonu) ve hizalama.
+- Arka plan parlaklığı ve bulanıklığı (tüm sahneler ve fotoğraflar için).
+- **Kaydet**: ayarları `Prefs`'e yazar; canlı duvar kağıdı, widget'taki önizleme ve sabit duvar kağıdı aynı ayarları kullanır.
+  **Kaydet + Uygula**: ek olarak sabit duvar kağıdını hemen uygular. **Sıfırla**: taslağı varsayılana döndürür.
+
+Arapça yazı tipleri `assets/fonts` altındadır (FreeSerif ve DejaVu Sans, Latin + Arapça alt kümesi; lisanslar `LICENSES.txt`).

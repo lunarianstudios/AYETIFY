@@ -28,6 +28,7 @@ data class Style(
     val position: Int,
     val showTurkish: Boolean,
     val overlay: Int,
+    val studio: StudioStyle = StudioStyle(),
 )
 
 object WallpaperRenderer {
@@ -57,11 +58,116 @@ object WallpaperRenderer {
     }
 
     fun draw(c: Canvas, w: Int, h: Int, ayah: Ayah, bg: BgChoice, style: Style) {
-        val wf = w.toFloat()
-        val hf = h.toFloat()
+        drawBackgroundLayer(c, w.toFloat(), h.toFloat(), bg, style)
+        drawTextLayer(c, w, h, ayah, bg, style)
+    }
+
+    /**
+     * Arka plan + Stüdyo'daki parlaklık ve bulanıklık. Bulanıklık küçültülmüş bir kopyada yapılır,
+     * böylece canlı duvar kağıdında ve önizlemede ucuz kalır.
+     */
+    fun drawBackgroundLayer(c: Canvas, w: Float, h: Float, bg: BgChoice, style: Style) {
         val pal = palette(bg, style.theme)
-        drawBackground(c, wf, hf, bg, pal, style)
-        drawText(c, wf, hf, ayah, pal, style)
+        val blur = style.studio.blur.coerceIn(0, 100)
+        val filter = brightnessFilter(style.studio.brightness)
+        if (blur <= 0 && filter == null) {
+            drawBackground(c, w, h, bg, pal, style)
+            return
+        }
+        if (blur <= 0) {
+            val layer = c.saveLayer(0f, 0f, w, h, Paint().apply { colorFilter = filter })
+            drawBackground(c, w, h, bg, pal, style)
+            c.restoreToCount(layer)
+            return
+        }
+        val radius = blur / 100f * w * 0.05f
+        val s = (radius / 3f).toInt().coerceIn(1, 4)
+        val sw = maxOf(8, (w / s).toInt())
+        val sh = maxOf(8, (h / s).toInt())
+        val small = Bitmap.createBitmap(sw, sh, Bitmap.Config.ARGB_8888)
+        val sc = Canvas(small)
+        sc.scale(sw / w, sh / h)
+        drawBackground(sc, w, h, bg, pal, style)
+        boxBlur(small, maxOf(1, Math.round(radius / s)).coerceAtMost(minOf(sw, sh) / 2 - 1))
+        val p = Paint(Paint.FILTER_BITMAP_FLAG).apply { colorFilter = filter }
+        c.drawBitmap(small, null, RectF(0f, 0f, w, h), p)
+        small.recycle()
+    }
+
+    /** Arapça ve Türkçe metin bloklarını çizer; blokların ekrandaki sınırlarını döndürür. */
+    fun drawTextLayer(c: Canvas, w: Int, h: Int, ayah: Ayah, bg: BgChoice, style: Style): TextBlocks {
+        val a = arrange(w.toFloat(), h.toFloat(), ayah, palette(bg, style.theme), style)
+        drawArranged(c, a)
+        return a.blocks()
+    }
+
+    /** Çizim yapmadan blokların sınırlarını hesaplar (sürükleme isabeti için). */
+    fun textBlocks(w: Int, h: Int, ayah: Ayah, style: Style): TextBlocks =
+        arrange(w.toFloat(), h.toFloat(), ayah, palette(BgChoice.Scene(4), style.theme), style).blocks()
+
+    private fun brightnessFilter(percent: Int): ColorFilter? {
+        if (percent == 100) return null
+        val f = percent.coerceIn(StudioStyle.MIN_BRIGHTNESS, StudioStyle.MAX_BRIGHTNESS) / 100f
+        val m = if (f < 1f) {
+            floatArrayOf(
+                f, 0f, 0f, 0f, 0f,
+                0f, f, 0f, 0f, 0f,
+                0f, 0f, f, 0f, 0f,
+                0f, 0f, 0f, 1f, 0f,
+            )
+        } else {
+            val k = 1f + (f - 1f) * 0.6f
+            val t = (f - 1f) * 70f
+            floatArrayOf(
+                k, 0f, 0f, 0f, t,
+                0f, k, 0f, 0f, t,
+                0f, 0f, k, 0f, t,
+                0f, 0f, 0f, 1f, 0f,
+            )
+        }
+        return ColorMatrixColorFilter(ColorMatrix(m))
+    }
+
+    /** Kenarları sabitleyen, 3 geçişli kutu bulanıklığı (Gauss'a yakın). Android sürümünden bağımsız çalışır. */
+    private fun boxBlur(bmp: Bitmap, radius: Int) {
+        val w = bmp.width
+        val h = bmp.height
+        var a = IntArray(w * h)
+        var b = IntArray(w * h)
+        bmp.getPixels(a, 0, w, 0, 0, w, h)
+        repeat(3) {
+            blurPass(a, b, w, h, radius, true)
+            blurPass(b, a, w, h, radius, false)
+        }
+        bmp.setPixels(a, 0, w, 0, 0, w, h)
+    }
+
+    private fun blurPass(src: IntArray, dst: IntArray, w: Int, h: Int, r: Int, horizontal: Boolean) {
+        val n = if (horizontal) w else h
+        val lines = if (horizontal) h else w
+        val step = if (horizontal) 1 else w
+        val lineStep = if (horizontal) w else 1
+        val div = 2 * r + 1
+        for (l in 0 until lines) {
+            val base = l * lineStep
+            var sr = 0
+            var sg = 0
+            var sb = 0
+            for (i in -r..r) {
+                val px = src[base + i.coerceIn(0, n - 1) * step]
+                sr += (px shr 16) and 0xFF
+                sg += (px shr 8) and 0xFF
+                sb += px and 0xFF
+            }
+            for (x in 0 until n) {
+                dst[base + x * step] = (0xFF shl 24) or ((sr / div) shl 16) or ((sg / div) shl 8) or (sb / div)
+                val add = src[base + minOf(x + r + 1, n - 1) * step]
+                val sub = src[base + maxOf(x - r, 0) * step]
+                sr += ((add shr 16) and 0xFF) - ((sub shr 16) and 0xFF)
+                sg += ((add shr 8) and 0xFF) - ((sub shr 8) and 0xFF)
+                sb += (add and 0xFF) - (sub and 0xFF)
+            }
+        }
     }
 
     private fun palette(bg: BgChoice, t: AyahTheme): Palette = when {
@@ -237,9 +343,37 @@ object WallpaperRenderer {
 
     private class Built(val ar: StaticLayout, val tr: StaticLayout?, val ref: StaticLayout, val total: Float)
 
-    private fun drawText(c: Canvas, w: Float, h: Float, ayah: Ayah, pal: Palette, style: Style) {
+    private class Arranged(
+        val built: Built,
+        val w: Float, val h: Float,
+        val arX: Float, val arY: Float,
+        val trX: Float, val trY: Float, val refDy: Float,
+        val divLeft: Float, val divRight: Float, val divY: Float, val divThick: Float, val divColor: Int,
+        val arRect: RectF, val trRect: RectF,
+        val arDx: Float, val arDy: Float, val trDx: Float, val trDy: Float,
+    ) {
+        fun blocks() = TextBlocks(RectF(arRect), RectF(trRect), arDx, arDy, trDx, trDy)
+    }
+
+    /**
+     * Arapça bloğun ve Türkçe bloğun (Türkçe meal + sure kaynağı) ekrandaki sınırları.
+     * *Dx / *Dy: ekrana sığdırıldıktan sonraki gerçek sapma (ekran genişliği / yüksekliği oranı).
+     */
+    class TextBlocks(
+        val arabic: RectF, val turkish: RectF,
+        val arabicDx: Float, val arabicDy: Float,
+        val turkishDx: Float, val turkishDy: Float,
+    )
+
+    /**
+     * İki bloğu hazır konumdaki (üst/orta/alt) yerine koyar, Stüdyo'daki sapmaları uygular ve
+     * her bloğu ekranın içinde tutar. Sapma yokken yerleşim eski tek parça düzenle aynıdır.
+     */
+    private fun arrange(w: Float, h: Float, ayah: Ayah, pal: Palette, style: Style): Arranged {
+        val st = style.studio
         val margin = w * 0.09f
         val textW = (w - 2 * margin).toInt()
+        val boxW = textW.toFloat()
         val (t, b) = when (style.position) {
             0 -> 0.22f to 0.58f
             2 -> 0.45f to 0.80f
@@ -249,54 +383,143 @@ object WallpaperRenderer {
         val areaH = h * (b - t)
         val gap = w * 0.045f
         val lineH = (w * 0.0025f).coerceAtLeast(2f)
-        val lightText = Color.luminance(pal.text) > 0.5f
 
-        fun build(arSize: Float): Built {
-            fun tp(color: Int, size: Float, tf: Typeface) = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+        val autoLight = Color.luminance(pal.text) > 0.5f
+        val arCol = if (st.arabic.color != 0) st.arabic.color else pal.text
+        val trCol = if (st.turkish.color != 0) st.turkish.color else pal.text
+        val refCol = if (st.turkish.color != 0) st.turkish.color else pal.accent
+        val divCol = if (st.arabic.color != 0) st.arabic.color else pal.accent
+        val arLight = if (st.arabic.color != 0) Color.luminance(st.arabic.color) > 0.5f else autoLight
+        val trLight = if (st.turkish.color != 0) Color.luminance(st.turkish.color) > 0.5f else autoLight
+
+        fun build(k: Float): Built {
+            fun tp(color: Int, size: Float, tf: Typeface, light: Boolean) = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
                 this.color = color; textSize = size; typeface = tf
-                if (lightText) setShadowLayer(w * 0.007f, 0f, w * 0.002f, 0xAA000000.toInt())
+                if (light) setShadowLayer(w * 0.007f, 0f, w * 0.002f, 0xAA000000.toInt())
             }
-            val arP = tp(pal.text, arSize, Typeface.create("serif", Typeface.NORMAL))
-            val trP = tp(withAlpha(pal.text, 228), arSize * 0.50f, Typeface.create("sans-serif-light", Typeface.NORMAL))
-            val refP = tp(pal.accent, arSize * 0.40f, Typeface.create("sans-serif-medium", Typeface.NORMAL))
+            val base = w * 0.078f * style.textScale * k
+            val arP = tp(arCol, base * st.arabic.size, StudioFonts.arabic(st.arabic.font), arLight)
+            val trP = tp(withAlpha(trCol, 228), base * 0.50f * st.turkish.size, StudioFonts.turkish(st.turkish.font), trLight)
+            val refP = tp(refCol, base * 0.40f * st.turkish.size, Typeface.create("sans-serif-medium", Typeface.NORMAL), trLight)
                 .apply { letterSpacing = 0.06f }
-            val ar = layout(ayah.arabic, arP, textW, 1.35f, true)
-            val tr = if (style.showTurkish) layout(ayah.turkish, trP, textW, 1.25f, false) else null
-            val ref = layout(ayah.reference, refP, textW, 1.0f, false)
+            val ar = layout(ayah.arabic, arP, textW, 1.35f, true, st.arabic.align)
+            val tr = if (style.showTurkish) layout(ayah.turkish, trP, textW, 1.25f, false, st.turkish.align) else null
+            val ref = layout(ayah.reference, refP, textW, 1.0f, false, st.turkish.align)
             val total = ar.height + gap + lineH + gap + (tr?.let { it.height + gap * 1.2f } ?: 0f) + ref.height
             return Built(ar, tr, ref, total)
         }
 
-        var arSize = w * 0.078f * style.textScale
+        // Elle büyütme yoksa metin hazır konumun alanına sığana kadar küçülür (eski davranış);
+        // elle büyütülmüşse ekranın neredeyse tamamı sınırdır.
+        val limitH = if (st.customSized) h * 0.9f else areaH
         val minAr = w * 0.034f
-        var built = build(arSize)
-        while (built.total > areaH && arSize > minAr) {
-            arSize *= 0.93f
-            built = build(arSize)
+        var k = 1f
+        var built = build(k)
+        while (built.total > limitH && w * 0.078f * style.textScale * k * st.arabic.size > minAr) {
+            k *= 0.93f
+            built = build(k)
         }
 
-        var y = areaTop + (areaH - built.total) / 2f
-        c.save(); c.translate(margin, y); built.ar.draw(c); c.restore()
-        y += built.ar.height + gap
-
-        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(pal.accent, 170) }
-        c.drawRect(w / 2 - w * 0.07f, y, w / 2 + w * 0.07f, y + lineH, p)
-        y += lineH + gap
-
-        built.tr?.let {
-            c.save(); c.translate(margin, y); it.draw(c); c.restore()
-            y += it.height + gap * 1.2f
+        // Satırların gerçek genişliğinden görünür metin sınırı (hizalamaya göre kutu içindeki yeri)
+        fun visible(l: StaticLayout, align: Int): Pair<Float, Float> {
+            var m = 0f
+            for (i in 0 until l.lineCount) m = maxOf(m, l.getLineWidth(i))
+            m = minOf(m, boxW)
+            val off = when (align) {
+                0 -> 0f
+                2 -> boxW - m
+                else -> (boxW - m) / 2f
+            }
+            return off to m
         }
-        c.save(); c.translate(margin, y); built.ref.draw(c); c.restore()
+
+        val y0 = areaTop + (areaH - built.total) / 2f
+
+        // Arapça blok: metin + ayıran çizgi
+        val (aOff, aW) = visible(built.ar, st.arabic.align)
+        var arX = margin + st.arabic.dx * w
+        var arY = y0 + st.arabic.dy * h
+        val arRect = RectF(arX + aOff, arY, arX + aOff + aW, arY + built.ar.height + gap + lineH)
+        val (asx, asy) = shiftInto(arRect, w, h)
+        arX += asx
+        arY += asy
+
+        // Türkçe blok: meal + sure kaynağı
+        val tr = built.tr
+        val refDy = if (tr != null) tr.height + gap * 1.2f else 0f
+        val (rOff, rW) = visible(built.ref, st.turkish.align)
+        var left = rOff
+        var right = rOff + rW
+        if (tr != null) {
+            val (tOff, tW) = visible(tr, st.turkish.align)
+            left = minOf(left, tOff)
+            right = maxOf(right, tOff + tW)
+        }
+        val trBaseY = y0 + built.ar.height + gap + lineH + gap
+        var trX = margin + st.turkish.dx * w
+        var trY = trBaseY + st.turkish.dy * h
+        val trRect = RectF(trX + left, trY, trX + right, trY + refDy + built.ref.height)
+        val (tsx, tsy) = shiftInto(trRect, w, h)
+        trX += tsx
+        trY += tsy
+
+        val divW = w * 0.14f
+        val divLeft = when (st.arabic.align) {
+            0 -> arRect.left
+            2 -> arRect.right - divW
+            else -> (arRect.left + arRect.right) / 2f - divW / 2f
+        }
+
+        return Arranged(
+            built, w, h, arX, arY, trX, trY, refDy,
+            divLeft, divLeft + divW, arY + built.ar.height + gap, lineH, divCol,
+            arRect, trRect,
+            st.arabic.dx + asx / w, st.arabic.dy + asy / h,
+            st.turkish.dx + tsx / w, st.turkish.dy + tsy / h,
+        )
     }
 
-    private fun layout(text: String, paint: TextPaint, width: Int, spacing: Float, rtl: Boolean): StaticLayout =
-        StaticLayout.Builder.obtain(text, 0, text.length, paint, width)
-            .setAlignment(Layout.Alignment.ALIGN_CENTER)
+    /** Dikdörtgeni ekran sınırları içine taşıyan kaydırmayı uygular ve döndürür. */
+    private fun shiftInto(r: RectF, w: Float, h: Float): Pair<Float, Float> {
+        val sx = when {
+            r.left < 0f -> -r.left
+            r.right > w -> w - r.right
+            else -> 0f
+        }
+        val sy = when {
+            r.top < 0f -> -r.top
+            r.bottom > h -> h - r.bottom
+            else -> 0f
+        }
+        r.offset(sx, sy)
+        return sx to sy
+    }
+
+    private fun drawArranged(c: Canvas, a: Arranged) {
+        val bt = a.built
+        c.save(); c.translate(a.arX, a.arY); bt.ar.draw(c); c.restore()
+
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(a.divColor, 170) }
+        c.drawRect(a.divLeft, a.divY, a.divRight, a.divY + a.divThick, p)
+
+        bt.tr?.let { c.save(); c.translate(a.trX, a.trY); it.draw(c); c.restore() }
+        c.save(); c.translate(a.trX, a.trY + a.refDy); bt.ref.draw(c); c.restore()
+    }
+
+    /** align: 0 sol, 1 orta, 2 sağ (ekrandaki fiziksel yön; Arapça sağdan sola olduğu için çevrilir). */
+    private fun layout(text: String, paint: TextPaint, width: Int, spacing: Float, rtl: Boolean, align: Int): StaticLayout {
+        val alignment = when (align) {
+            0 -> if (rtl) Layout.Alignment.ALIGN_OPPOSITE else Layout.Alignment.ALIGN_NORMAL
+            2 -> if (rtl) Layout.Alignment.ALIGN_NORMAL else Layout.Alignment.ALIGN_OPPOSITE
+            else -> Layout.Alignment.ALIGN_CENTER
+        }
+        return StaticLayout.Builder.obtain(text, 0, text.length, paint, width)
+            .setAlignment(alignment)
             .setLineSpacing(0f, spacing)
             .setIncludePad(false)
             .setTextDirection(if (rtl) TextDirectionHeuristics.RTL else TextDirectionHeuristics.LTR)
             .build()
+    }
 
     private fun withAlpha(color: Int, alpha: Int) =
         Color.argb(alpha.coerceIn(0, 255), Color.red(color), Color.green(color), Color.blue(color))

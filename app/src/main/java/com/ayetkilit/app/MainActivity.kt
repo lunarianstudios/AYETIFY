@@ -34,9 +34,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private val Gold = Color(0xFFE0B65A)
+internal val Gold = Color(0xFFE0B65A)
 private val Navy = Color(0xFF0B1B34)
-private val Dim = Color.White.copy(alpha = 0.65f)
+internal val Dim = Color.White.copy(alpha = 0.65f)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,11 +63,14 @@ fun AppRoot() {
     var tab by remember { mutableStateOf(0) }
     var rev by remember { mutableStateOf(0) }
     val bump: () -> Unit = { rev++ }
+    val ctx = LocalContext.current
+    // Stüdyo taslağı sekmeler arasında geçince kaybolmasın diye burada tutulur
+    val studioState = remember { StudioState(Prefs(ctx)) }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             NavigationBar(containerColor = Color(0xFF0F2342)) {
-                listOf("Ana" to "☪", "Arka plan" to "▣", "Ayarlar" to "⚙").forEachIndexed { i, (label, ic) ->
+                listOf("Ana" to "☪", "Arka plan" to "▣", "Stüdyo" to "✎", "Ayarlar" to "⚙").forEachIndexed { i, (label, ic) ->
                     NavigationBarItem(
                         selected = tab == i, onClick = { tab = i },
                         icon = { Text(ic, fontSize = 18.sp) }, label = { Text(label) },
@@ -80,6 +83,7 @@ fun AppRoot() {
             when (tab) {
                 0 -> HomeTab(rev, bump)
                 1 -> BackgroundTab(rev, bump)
+                2 -> StudioTab(studioState, rev, bump)
                 else -> SettingsTab(bump)
             }
         }
@@ -97,12 +101,12 @@ private fun Page(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun Label(text: String) =
+internal fun Label(text: String) =
     Text(text, color = Gold, fontSize = 14.sp, modifier = Modifier.fillMaxWidth())
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-private fun Chips(options: List<String>, selected: Int, onSelect: (Int) -> Unit) {
+internal fun Chips(options: List<String>, selected: Int, onSelect: (Int) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         options.forEachIndexed { i, s ->
             FilterChip(selected = selected == i, onClick = { onSelect(i) }, label = { Text(s) })

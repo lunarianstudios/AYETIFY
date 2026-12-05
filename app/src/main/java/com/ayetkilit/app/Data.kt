@@ -1,6 +1,7 @@
 package com.ayetkilit.app
 
 import android.content.Context
+import android.content.SharedPreferences
 import org.json.JSONArray
 import java.time.LocalDate
 import kotlin.random.Random
@@ -80,6 +81,8 @@ object Selector {
 class Prefs(ctx: Context) {
     private val sp = ctx.applicationContext.getSharedPreferences("ayet", Context.MODE_PRIVATE)
 
+    init { StudioFonts.attach(ctx) }
+
     var currentKey: String
         get() = sp.getString("curKey", "") ?: ""
         set(v) = sp.edit().putString("curKey", v).apply()
@@ -158,7 +161,45 @@ class Prefs(ctx: Context) {
         get() = sp.getBoolean("tap", true)
         set(v) = sp.edit().putBoolean("tap", v).apply()
 
+    // ---- Duvar Kağıdı Stüdyosu (Arapça / Türkçe metin blokları, parlaklık, bulanıklık)
+
+    private fun readBlock(k: String, d: BlockStyle) = BlockStyle(
+        font = sp.getInt("st_${k}_font", d.font),
+        size = sp.getFloat("st_${k}_size", d.size),
+        color = sp.getInt("st_${k}_color", d.color),
+        align = sp.getInt("st_${k}_align", d.align),
+        dx = sp.getFloat("st_${k}_dx", d.dx),
+        dy = sp.getFloat("st_${k}_dy", d.dy),
+    )
+
+    private fun SharedPreferences.Editor.putBlock(k: String, b: BlockStyle): SharedPreferences.Editor =
+        putInt("st_${k}_font", b.font)
+            .putFloat("st_${k}_size", b.size)
+            .putInt("st_${k}_color", b.color)
+            .putInt("st_${k}_align", b.align)
+            .putFloat("st_${k}_dx", b.dx)
+            .putFloat("st_${k}_dy", b.dy)
+
+    fun studio(): StudioStyle {
+        val d = StudioStyle()
+        return StudioStyle(
+            brightness = sp.getInt("st_bright", d.brightness).coerceIn(StudioStyle.MIN_BRIGHTNESS, StudioStyle.MAX_BRIGHTNESS),
+            blur = sp.getInt("st_blur", d.blur).coerceIn(0, 100),
+            arabic = readBlock("ar", d.arabic),
+            turkish = readBlock("tr", d.turkish),
+        )
+    }
+
+    fun saveStudio(s: StudioStyle) {
+        sp.edit()
+            .putInt("st_bright", s.brightness)
+            .putInt("st_blur", s.blur)
+            .putBlock("ar", s.arabic)
+            .putBlock("tr", s.turkish)
+            .apply()
+    }
+
     fun style(): Style = Style(
-        Themes.all[themeIndex.coerceIn(Themes.all.indices)], textScale, position, showTurkish, overlay
+        Themes.all[themeIndex.coerceIn(Themes.all.indices)], textScale, position, showTurkish, overlay, studio()
     )
 }
