@@ -6,10 +6,11 @@ import java.time.Duration
 import java.time.LocalDateTime
 import java.util.concurrent.TimeUnit
 
+/** Sabit duvar kağıdı modunda her gece yeni ayet uygular. */
 class DailyWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
     override fun doWork(): Result = try {
-        val prefs = Prefs(applicationContext)
-        prefs.offset = 0 // yeni gün: günün ayetine dön
+        Selector.advance(applicationContext)
+        Backgrounds.advance(applicationContext)
         WallpaperApplier.apply(applicationContext)
         Result.success()
     } catch (e: Exception) {

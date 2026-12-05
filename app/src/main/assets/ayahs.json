@@ -1,23 +1,387 @@
 [
-  {"surah":"Fâtiha","no":1,"ayah":"2","arabic":"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","turkish":"Hamd, âlemlerin Rabbi Allah'a mahsustur."},
-  {"surah":"Bakara","no":2,"ayah":"152","arabic":"فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ","turkish":"Öyleyse beni anın ki ben de sizi anayım. Bana şükredin, nankörlük etmeyin."},
-  {"surah":"Bakara","no":2,"ayah":"153","arabic":"يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ","turkish":"Ey iman edenler! Sabır ve namazla yardım dileyin. Şüphesiz Allah sabredenlerle beraberdir."},
-  {"surah":"Bakara","no":2,"ayah":"186","arabic":"وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ","turkish":"Kullarım sana beni sorduğunda bilsinler ki ben çok yakınım."},
-  {"surah":"Bakara","no":2,"ayah":"201","arabic":"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","turkish":"Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru."},
-  {"surah":"Bakara","no":2,"ayah":"255","arabic":"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ","turkish":"Allah, kendisinden başka ilah olmayandır; O, diridir, her şeyi ayakta tutandır."},
-  {"surah":"Bakara","no":2,"ayah":"286","arabic":"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا","turkish":"Allah hiç kimseye gücünün yeteceğinden fazlasını yüklemez."},
-  {"surah":"Âl-i İmrân","no":3,"ayah":"139","arabic":"وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ","turkish":"Gevşemeyin, üzülmeyin. Eğer gerçekten iman ediyorsanız üstün olan sizsiniz."},
-  {"surah":"Yûsuf","no":12,"ayah":"87","arabic":"وَلَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ","turkish":"Allah'ın rahmetinden ümit kesmeyin."},
-  {"surah":"Ra'd","no":13,"ayah":"28","arabic":"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","turkish":"Biliniz ki kalpler ancak Allah'ı anmakla huzur bulur."},
-  {"surah":"İbrâhîm","no":14,"ayah":"7","arabic":"لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ","turkish":"Andolsun, şükrederseniz elbette size nimetimi artırırım."},
-  {"surah":"Nahl","no":16,"ayah":"128","arabic":"إِنَّ اللَّهَ مَعَ الَّذِينَ اتَّقَوْا وَالَّذِينَ هُمْ مُحْسِنُونَ","turkish":"Şüphesiz Allah, takva sahipleriyle ve iyilik edenlerle beraberdir."},
-  {"surah":"Tâhâ","no":20,"ayah":"25-26","arabic":"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي","turkish":"Rabbim! Göğsümü genişlet ve işimi kolaylaştır."},
-  {"surah":"Kâf","no":50,"ayah":"16","arabic":"وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ","turkish":"Biz ona şah damarından daha yakınız."},
-  {"surah":"Zümer","no":39,"ayah":"53","arabic":"لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ","turkish":"Allah'ın rahmetinden umudunuzu kesmeyin."},
-  {"surah":"Rahmân","no":55,"ayah":"13","arabic":"فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ","turkish":"Öyleyse Rabbinizin hangi nimetini yalanlayabilirsiniz?"},
-  {"surah":"Hadîd","no":57,"ayah":"4","arabic":"وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ","turkish":"Nerede olursanız olun, O sizinle beraberdir."},
-  {"surah":"Talâk","no":65,"ayah":"3","arabic":"وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ","turkish":"Kim Allah'a tevekkül ederse, O ona yeter."},
-  {"surah":"Duhâ","no":93,"ayah":"3","arabic":"مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ","turkish":"Rabbin seni terk etmedi ve sana darılmadı."},
-  {"surah":"İnşirâh","no":94,"ayah":"5-6","arabic":"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا","turkish":"Şüphesiz zorluğun yanında bir kolaylık vardır. Gerçekten zorlukla beraber bir kolaylık daha vardır."},
-  {"surah":"İhlâs","no":112,"ayah":"1-4","arabic":"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","turkish":"De ki: O, Allah'tır, bir tektir. Allah Samed'dir. Doğurmamış ve doğurulmamıştır. Hiçbir şey O'na denk değildir."}
+ {
+  "surah": "Fâtiha",
+  "no": 1,
+  "ayah": "1",
+  "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+  "turkish": "Rahman ve Rahim olan Allah'ın adıyla."
+ },
+ {
+  "surah": "Fâtiha",
+  "no": 1,
+  "ayah": "2",
+  "arabic": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+  "turkish": "Hamd, âlemlerin Rabbi Allah'a mahsustur."
+ },
+ {
+  "surah": "Fâtiha",
+  "no": 1,
+  "ayah": "5",
+  "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+  "turkish": "Yalnız sana kulluk eder, yalnız senden yardım isteriz."
+ },
+ {
+  "surah": "Fâtiha",
+  "no": 1,
+  "ayah": "6",
+  "arabic": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+  "turkish": "Bizi doğru yola ilet."
+ },
+ {
+  "surah": "Bakara",
+  "no": 2,
+  "ayah": "152",
+  "arabic": "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",
+  "turkish": "Öyleyse beni anın ki ben de sizi anayım. Bana şükredin, nankörlük etmeyin."
+ },
+ {
+  "surah": "Bakara",
+  "no": 2,
+  "ayah": "153",
+  "arabic": "يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+  "turkish": "Ey iman edenler! Sabır ve namazla yardım dileyin. Şüphesiz Allah sabredenlerle beraberdir."
+ },
+ {
+  "surah": "Bakara",
+  "no": 2,
+  "ayah": "156",
+  "arabic": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ",
+  "turkish": "Biz Allah'a aitiz ve O'na döneceğiz."
+ },
+ {
+  "surah": "Bakara",
+  "no": 2,
+  "ayah": "186",
+  "arabic": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ",
+  "turkish": "Kullarım sana beni sorduğunda bilsinler ki ben çok yakınım."
+ },
+ {
+  "surah": "Bakara",
+  "no": 2,
+  "ayah": "195",
+  "arabic": "إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ",
+  "turkish": "Şüphesiz Allah iyilik edenleri sever."
+ },
+ {
+  "surah": "Bakara",
+  "no": 2,
+  "ayah": "201",
+  "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+  "turkish": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru."
+ },
+ {
+  "surah": "Bakara",
+  "no": 2,
+  "ayah": "222",
+  "arabic": "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ",
+  "turkish": "Şüphesiz Allah, çokça tövbe edenleri ve temizlenenleri sever."
+ },
+ {
+  "surah": "Bakara",
+  "no": 2,
+  "ayah": "255",
+  "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+  "turkish": "Allah, kendisinden başka ilah olmayandır; O, diridir, her şeyi ayakta tutandır."
+ },
+ {
+  "surah": "Bakara",
+  "no": 2,
+  "ayah": "286",
+  "arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+  "turkish": "Allah hiç kimseye gücünün yeteceğinden fazlasını yüklemez."
+ },
+ {
+  "surah": "Bakara",
+  "no": 2,
+  "ayah": "286",
+  "arabic": "رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا",
+  "turkish": "Rabbimiz! Unutur ya da hata edersek bizi sorumlu tutma."
+ },
+ {
+  "surah": "Âl-i İmrân",
+  "no": 3,
+  "ayah": "8",
+  "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا",
+  "turkish": "Rabbimiz! Bizi hidayete erdirdikten sonra kalplerimizi saptırma."
+ },
+ {
+  "surah": "Âl-i İmrân",
+  "no": 3,
+  "ayah": "139",
+  "arabic": "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ",
+  "turkish": "Gevşemeyin, üzülmeyin. Eğer gerçekten iman ediyorsanız üstün olan sizsiniz."
+ },
+ {
+  "surah": "Âl-i İmrân",
+  "no": 3,
+  "ayah": "159",
+  "arabic": "إِنَّ اللَّهَ يُحِبُّ الْمُتَوَكِّلِينَ",
+  "turkish": "Şüphesiz Allah, tevekkül edenleri sever."
+ },
+ {
+  "surah": "Âl-i İmrân",
+  "no": 3,
+  "ayah": "173",
+  "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+  "turkish": "Allah bize yeter, O ne güzel vekildir."
+ },
+ {
+  "surah": "En'âm",
+  "no": 6,
+  "ayah": "162",
+  "arabic": "قُلْ إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ",
+  "turkish": "De ki: Namazım, ibadetlerim, hayatım ve ölümüm âlemlerin Rabbi Allah içindir."
+ },
+ {
+  "surah": "A'râf",
+  "no": 7,
+  "ayah": "23",
+  "arabic": "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+  "turkish": "Rabbimiz! Kendimize zulmettik; bizi bağışlamaz ve bize acımazsan mutlaka kaybedenlerden oluruz."
+ },
+ {
+  "surah": "A'râf",
+  "no": 7,
+  "ayah": "156",
+  "arabic": "وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ",
+  "turkish": "Rahmetim her şeyi kuşatmıştır."
+ },
+ {
+  "surah": "Tevbe",
+  "no": 9,
+  "ayah": "51",
+  "arabic": "قُلْ لَنْ يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا",
+  "turkish": "De ki: Allah'ın bizim için yazdığından başkası bize asla isabet etmez."
+ },
+ {
+  "surah": "Hûd",
+  "no": 11,
+  "ayah": "88",
+  "arabic": "وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ",
+  "turkish": "Başarım ancak Allah'ın yardımıyladır."
+ },
+ {
+  "surah": "Yûsuf",
+  "no": 12,
+  "ayah": "64",
+  "arabic": "فَاللَّهُ خَيْرٌ حَافِظًا وَهُوَ أَرْحَمُ الرَّاحِمِينَ",
+  "turkish": "Allah en iyi koruyandır ve O merhametlilerin en merhametlisidir."
+ },
+ {
+  "surah": "Yûsuf",
+  "no": 12,
+  "ayah": "87",
+  "arabic": "وَلَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ",
+  "turkish": "Allah'ın rahmetinden ümit kesmeyin."
+ },
+ {
+  "surah": "Ra'd",
+  "no": 13,
+  "ayah": "28",
+  "arabic": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+  "turkish": "Biliniz ki kalpler ancak Allah'ı anmakla huzur bulur."
+ },
+ {
+  "surah": "İbrâhîm",
+  "no": 14,
+  "ayah": "7",
+  "arabic": "لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ",
+  "turkish": "Andolsun, şükrederseniz elbette size nimetimi artırırım."
+ },
+ {
+  "surah": "Nahl",
+  "no": 16,
+  "ayah": "128",
+  "arabic": "إِنَّ اللَّهَ مَعَ الَّذِينَ اتَّقَوْا وَالَّذِينَ هُمْ مُحْسِنُونَ",
+  "turkish": "Şüphesiz Allah, takva sahipleriyle ve iyilik edenlerle beraberdir."
+ },
+ {
+  "surah": "İsrâ",
+  "no": 17,
+  "ayah": "24",
+  "arabic": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+  "turkish": "Rabbim! Onlar beni küçükken nasıl yetiştirdilerse, sen de onlara öyle merhamet et."
+ },
+ {
+  "surah": "Tâhâ",
+  "no": 20,
+  "ayah": "25-26",
+  "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+  "turkish": "Rabbim! Göğsümü genişlet ve işimi kolaylaştır."
+ },
+ {
+  "surah": "Enbiyâ",
+  "no": 21,
+  "ayah": "87",
+  "arabic": "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+  "turkish": "Senden başka ilah yoktur, seni tenzih ederim; ben gerçekten zalimlerden oldum."
+ },
+ {
+  "surah": "Mü'minûn",
+  "no": 23,
+  "ayah": "118",
+  "arabic": "رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ",
+  "turkish": "Rabbim! Bağışla, merhamet et; sen merhametlilerin en hayırlısısın."
+ },
+ {
+  "surah": "Furkân",
+  "no": 25,
+  "ayah": "74",
+  "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",
+  "turkish": "Rabbimiz! Eşlerimizden ve çocuklarımızdan bize gözümüzün aydınlığı olacak kimseler ver."
+ },
+ {
+  "surah": "Şuarâ",
+  "no": 26,
+  "ayah": "80",
+  "arabic": "وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ",
+  "turkish": "Hastalandığımda bana şifa veren O'dur."
+ },
+ {
+  "surah": "Kasas",
+  "no": 28,
+  "ayah": "24",
+  "arabic": "رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",
+  "turkish": "Rabbim! Bana indireceğin her hayra muhtacım."
+ },
+ {
+  "surah": "Yâsîn",
+  "no": 36,
+  "ayah": "82",
+  "arabic": "إِنَّمَا أَمْرُهُ إِذَا أَرَادَ شَيْئًا أَنْ يَقُولَ لَهُ كُنْ فَيَكُونُ",
+  "turkish": "O bir şeyi dilediği zaman, onun emri sadece ona 'Ol' demektir; o da hemen oluverir."
+ },
+ {
+  "surah": "Zümer",
+  "no": 39,
+  "ayah": "10",
+  "arabic": "إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُمْ بِغَيْرِ حِسَابٍ",
+  "turkish": "Sabredenlere mükâfatları hesapsız ödenecektir."
+ },
+ {
+  "surah": "Zümer",
+  "no": 39,
+  "ayah": "53",
+  "arabic": "لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ",
+  "turkish": "Allah'ın rahmetinden umudunuzu kesmeyin."
+ },
+ {
+  "surah": "Mü'min",
+  "no": 40,
+  "ayah": "60",
+  "arabic": "ادْعُونِي أَسْتَجِبْ لَكُمْ",
+  "turkish": "Bana dua edin, size icabet edeyim."
+ },
+ {
+  "surah": "Hucurât",
+  "no": 49,
+  "ayah": "13",
+  "arabic": "إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ",
+  "turkish": "Allah katında en değerliniz, en çok takva sahibi olanınızdır."
+ },
+ {
+  "surah": "Kâf",
+  "no": 50,
+  "ayah": "16",
+  "arabic": "وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ",
+  "turkish": "Biz ona şah damarından daha yakınız."
+ },
+ {
+  "surah": "Rahmân",
+  "no": 55,
+  "ayah": "13",
+  "arabic": "فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ",
+  "turkish": "Öyleyse Rabbinizin hangi nimetini yalanlayabilirsiniz?"
+ },
+ {
+  "surah": "Hadîd",
+  "no": 57,
+  "ayah": "4",
+  "arabic": "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ",
+  "turkish": "Nerede olursanız olun, O sizinle beraberdir."
+ },
+ {
+  "surah": "Talâk",
+  "no": 65,
+  "ayah": "2",
+  "arabic": "وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا",
+  "turkish": "Kim Allah'tan korkarsa, O ona bir çıkış yolu açar."
+ },
+ {
+  "surah": "Talâk",
+  "no": 65,
+  "ayah": "3",
+  "arabic": "وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
+  "turkish": "Kim Allah'a tevekkül ederse, O ona yeter."
+ },
+ {
+  "surah": "Duhâ",
+  "no": 93,
+  "ayah": "3",
+  "arabic": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+  "turkish": "Rabbin seni terk etmedi ve sana darılmadı."
+ },
+ {
+  "surah": "Duhâ",
+  "no": 93,
+  "ayah": "5",
+  "arabic": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ",
+  "turkish": "Rabbin sana verecek ve sen de razı olacaksın."
+ },
+ {
+  "surah": "İnşirâh",
+  "no": 94,
+  "ayah": "5-6",
+  "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+  "turkish": "Şüphesiz zorluğun yanında bir kolaylık vardır. Gerçekten zorlukla beraber bir kolaylık daha vardır."
+ },
+ {
+  "surah": "Alak",
+  "no": 96,
+  "ayah": "1",
+  "arabic": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+  "turkish": "Yaratan Rabbinin adıyla oku!"
+ },
+ {
+  "surah": "Zilzâl",
+  "no": 99,
+  "ayah": "7",
+  "arabic": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ",
+  "turkish": "Kim zerre kadar hayır işlerse onu görür."
+ },
+ {
+  "surah": "Asr",
+  "no": 103,
+  "ayah": "1-3",
+  "arabic": "وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
+  "turkish": "Asra yemin olsun ki insan gerçekten ziyandadır. Ancak iman edenler, salih ameller işleyenler, birbirlerine hakkı ve sabrı tavsiye edenler hariç."
+ },
+ {
+  "surah": "Kevser",
+  "no": 108,
+  "ayah": "1",
+  "arabic": "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+  "turkish": "Şüphesiz biz sana Kevser'i verdik."
+ },
+ {
+  "surah": "İhlâs",
+  "no": 112,
+  "ayah": "1-4",
+  "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+  "turkish": "De ki: O, Allah'tır, bir tektir. Allah Samed'dir. Doğurmamış ve doğurulmamıştır. Hiçbir şey O'na denk değildir."
+ },
+ {
+  "surah": "Felak",
+  "no": 113,
+  "ayah": "1",
+  "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+  "turkish": "De ki: Sabahın Rabbine sığınırım."
+ },
+ {
+  "surah": "Nâs",
+  "no": 114,
+  "ayah": "1-3",
+  "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ",
+  "turkish": "De ki: İnsanların Rabbine, insanların melikine, insanların ilahına sığınırım."
+ }
 ]

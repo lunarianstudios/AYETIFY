@@ -1,4 +1,5 @@
 <resources>
-    <string name="app_name">Ayet Kilit</string>
+    <string name="app_name">Ayetify</string>
     <string name="widget_desc">Günün ayeti: Arapça metin ve Türkçe meal</string>
+    <string name="wallpaper_desc">Ekran her açıldığında yeni bir ayet gösterir</string>
 </resources>

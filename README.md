@@ -1,12 +1,21 @@
-# Ayet Kilit
-Kilit ekranına / ana ekrana günün ayetini (Arapça + Türkçe meal + sure/ayet) koyan Android uygulaması.
+# Ayetify 2.0
 
-## Çalıştırma
-1. Android Studio (Koala veya yeni) ile `AyetKilit` klasörünü açın, Gradle sync'i bekleyin (wrapper'ı Studio kendisi oluşturur).
-2. Telefonu bağlayıp Run'a basın. Release APK için Build > Generate Signed Bundle/APK.
+Yapımcı: @enessftc · Lunarian Studios
+
+Kilit ekranına / ana ekrana Arapça ayet + Türkçe meal + sure/ayet bilgisi koyan Android uygulaması.
+
+## Özellikler
+- Canlı duvar kağıdı: ekran her açıldığında (ve istenirse her 1/5/15 dk) yeni ayet + arka plan
+- 5 hazır sahne (cami silüeti, gün batımı camisi, yıldızlı gece, İslami desen, sade) + 4 renk teması
+- Kendi fotoğraflarınızı ekleme (rastgele/sırayla, karartma ayarı)
+- 55 ayet: rastgele / sırayla / günün ayeti, favoriler, sadece favorilerden gösterme, paylaşma
+- Yazı boyutu, konum, Türkçe meali gizleme
+- Widget (dokununca sonraki ayet) ve alternatif olarak sabit duvar kağıdı (günlük otomatik)
+
+## Derleme
+GitHub Actions dosyası (.github/workflows/build.yml) APK'yı otomatik üretir.
+Not: Her derleme farklı imza kullanabilir; eski sürümü kaldırıp yenisini kurun.
 
 ## Ayet eklemek
-`app/src/main/assets/ayahs.json` dosyasına aynı formatta yeni kayıt ekleyin; uygulama otomatik kullanır.
-
-## Dikkat
-Meal metinleri örnek amaçlıdır. Yayınlamadan önce kendi seçeceğiniz, kullanım hakkı olan bir mealle (ve mümkünse tam Kur'an veri setiyle) değiştirin ve bir din görevlisine kontrol ettirin.
+`app/src/main/assets/ayahs.json` dosyasına aynı formatta kayıt ekleyin.
+Meal metinleri örnektir; yayınlamadan önce kullanım hakkı olan bir mealle değiştirip kontrol ettirin.
